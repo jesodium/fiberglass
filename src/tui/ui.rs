@@ -414,7 +414,14 @@ fn render_status(f: &mut Frame, app: &App, area: Rect) {
         Block::default()
             .borders(Borders::ALL)
             .border_type(BorderType::Rounded)
-            .border_style(Style::default().fg(mc)),
+            .border_style(Style::default().fg(mc))
+            .title(
+                Line::from(Span::styled(
+                    " TUI deprecated: bug fixes only. Use the CLI or GUI ",
+                    Style::default().fg(Color::Yellow),
+                ))
+                .right_aligned(),
+            ),
     );
     f.render_widget(p, area);
 }
